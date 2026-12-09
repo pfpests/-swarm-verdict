@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* SWARM VERDICT — graffiti/sticker skin over the canon palette.
+   The swarm is street: pests are stickers slapped on a navy wall,
+   headlines are spray and marker, the tally lands as a stamp.
+   THE LIMIT (founder's law): figures and the record stay clean mono
+   on quiet ground — a judge reads every number at a glance. */
+
+@theme inline {
+  --color-mesa: #070b14;
+  --color-card: #0e1626;
+  --color-edge: #1e2c47;
+  --color-ink: #e8eef9;
+  --color-mute: #8fa3c4;
+  --color-moon: #c8ff1f;
+  --color-rug: #ff3b30;
+  --color-sell: #ff2e9a;
+  --color-gold: #d9a441;
+  --color-paper: #f2f6ff;
+  --font-display: var(--font-syne);
+  --font-head: var(--font-clash);
+  --font-sans: var(--font-apfel);
+  --font-mono: var(--font-space-mono);
+  --font-tag: var(--font-caveat);
+}
+
+html {
+  background: #070b14;
+}
+
+body {
+  background: #070b14;
+  color: #e8eef9;
+  font-family: var(--font-apfel), system-ui, sans-serif;
+  background-image:
+    radial-gradient(420px 300px at 6% -2%, rgba(255, 46, 154, 0.055), transparent 70%),
+    radial-gradient(520px 380px at 97% 10%, rgba(200, 255, 31, 0.05), transparent 70%),
+    radial-gradient(640px 520px at 50% 118%, rgba(38, 84, 160, 0.12), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* ---- Headline graffiti: heavy display, dark outline, hard offset
+   shadow in spray pink or lime. ---- */
+.graf {
+  -webkit-text-stroke: 2px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #ff2e9a;
+}
+.graf-lime {
+  -webkit-text-stroke: 2px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #c8ff1f;
+}
+.graf-sm {
+  -webkit-text-stroke: 1.4px rgba(7, 11, 20, 0.92);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #ff2e9a;
+}
+
+/* Safe display: locales whose scripts the display faces don't carry
+   (ar, zh, zh-TW, ja, ko, hi, th, ru) drop the outline stroke and the
+   heavy offset so glyphs stay whole — the colour and weight remain. */
+html[data-graf="safe"] .graf,
+html[data-graf="safe"] .graf-lime,
+html[data-graf="safe"] .graf-sm {
+  -webkit-text-stroke: 0;
+  text-shadow: 2px 2px 0 rgba(255, 46, 154, 0.55);
+  font-family: system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-weight: 800;
+}
+
+/* ---- Stickers: the pests slapped on the wall ----
+   Thick pale paper rim, hard paper shadow, each pest at its own
+   resting tilt (set inline from PESTS meta). */
+.sticker {
+  border: 3px solid #f2f6ff;
+  box-shadow:
+    0 0 0 2px rgba(7, 11, 20, 0.9),
+    8px 11px 0 rgba(0, 0, 0, 0.42),
+    0 22px 44px rgba(0, 0, 0, 0.5);
+  background: #0e1626;
+}
+
+/* House coin: the menu's fallback icon when a token has no worthy
+   image — a minted gold disc with the ticker's initials (the same
+   language as MOON OR RUG's token avatar). */
+.coin-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 30%, #ffe98a, #f5b921 58%, #c47f0a);
+  border: 2px solid #7a4d02;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35),
+    0 2px 0 rgba(0, 0, 0, 0.4);
+  color: #4a2f00;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+
+/* A vote enters as a slap: fast drop, squash on impact, one small
+   overshoot, settle at the pest's tilt. Transform/opacity only. */
+@keyframes slap-in {
+  0% { transform: translateY(-34px) scale(1.08) rotate(var(--tilt, 0deg)); opacity: 0; }
+  52% { transform: translateY(2px) scale(0.985, 0.965) rotate(var(--tilt, 0deg)); opacity: 1; }
+  74% { transform: translateY(-2px) scale(1.004) rotate(var(--tilt, 0deg)); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(var(--tilt, 0deg)); opacity: 1; }
+}
+.slap-in {
+  animation: slap-in 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+/* ---- The tally stamp: falls with impact once voting completes ---- */
+@keyframes stamp-in {
+  0% { transform: scale(2.3) rotate(-16deg); opacity: 0; }
+  58% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+  78% { transform: scale(1.04) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+.stamp {
+  animation: stamp-in 0.38s ease-out both;
+}
+@keyframes splat-in {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  55% { transform: scale(1.14) rotate(2deg); opacity: 0.85; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0.75; }
+}
+.splat-in {
+  animation: splat-in 0.38s ease-out 0.08s both;
+}
+
+/* ---- Tags: tape with handwriting — WORDS only, never figures ---- */
+.tag-tape {
+  display: inline-block;
+  font-family: var(--font-caveat), cursive;
+  line-height: 1;
+  color: #0a0f1e;
+  background: linear-gradient(100deg, rgba(200, 255, 31, 0.95), rgba(200, 255, 31, 0.85));
+  padding: 0.1em 0.6em 0.18em;
+  transform: rotate(-2.5deg);
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.4);
+  clip-path: polygon(1% 10%, 99% 0%, 100% 86%, 97% 100%, 2% 97%, 0% 32%);
+}
+.tag-tape-pink {
+  background: linear-gradient(100deg, rgba(255, 46, 154, 0.95), rgba(255, 46, 154, 0.85));
+  color: #fff;
+}
+/* Language tags on the selector wall: little stickers, each at a
+   slight angle, the active one in lime. */
+.lang-tag {
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.lang-tag:hover {
+  transform: rotate(0deg) scale(1.06) !important;
+}
+
+/* Buttons as stickers: hard shadow that collapses when pressed. */
+.sticker-btn {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.sticker-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+@keyframes rise-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.rise {
+  animation: rise-in 0.3s ease-out both;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.pulse-soft {
+  animation: pulse-soft 1.1s ease-in-out infinite;
+}
+
+/* Respect the reader: decorative motion off on request. The council
+   still appears — instantly, in order, fully readable. */
+@media (prefers-reduced-motion: reduce) {
+  .slap-in, .stamp, .splat-in, .rise, .pulse-soft {
+    animation: none !important;
+  }
+}
